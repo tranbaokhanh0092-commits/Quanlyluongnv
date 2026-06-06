@@ -1,0 +1,83 @@
+﻿@model SalaryManagement.Models.EmployeeSalary
+
+@{
+    ViewData["Title"] = "Chỉnh sửa lương";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Cập Nhật Thông Tin Lương</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label fw-bold"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 bg-light p-3 border rounded-start">
+                        <h5 class="text-primary border-bottom pb-2">Thu Nhập</h5>
+                        <div class="mb-3">
+                            <label asp-for="BaseSalary" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="BaseSalary" class="form-control text-end" type="number" />
+                                <span class="input-group-text">đ</span>
+                            </div>
+                            <span asp-validation-for="BaseSalary" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Bonus" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="Bonus" class="form-control text-end" type="number" />
+                                <span class="input-group-text">đ</span>
+                            </div>
+                            <span asp-validation-for="Bonus" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 bg-light p-3 border-top border-bottom border-end rounded-end">
+                        <h5 class="text-danger border-bottom pb-2">Các Khoản Khấu Trừ</h5>
+                        <div class="mb-3">
+                            <label asp-for="SocialInsurance" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="SocialInsurance" class="form-control text-end bg-body-secondary" type="number" readonly />
+                                <span class="input-group-text text-danger">đ</span>
+                            </div>
+                            <span asp-validation-for="SocialInsurance" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PersonalIncomeTax" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="PersonalIncomeTax" class="form-control text-end bg-body-secondary" type="number" readonly />
+                                <span class="input-group-text text-danger">đ</span>
+                            </div>
+                            <span asp-validation-for="PersonalIncomeTax" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Hủy bỏ
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-check-circle"></i> Cập nhật thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

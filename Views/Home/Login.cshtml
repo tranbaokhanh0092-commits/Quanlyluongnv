@@ -1,0 +1,93 @@
+﻿@{
+    Layout = null; // Không dùng chung menu với trang lương
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập hệ thống</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light d-flex align-items-center" style="height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                @* Tăng độ rộng khung lên một chút để hiển thị bảng cho đẹp *@
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4 text-primary fw-bold">HỆ THỐNG QUẢN LÝ LƯƠNG</h3>
+
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger text-center mb-3">@TempData["ErrorMessage"]</div>
+                        }
+
+                        <form action="/Home/Login" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Tài khoản</label>
+                                <input type="text" name="username" class="form-control" required placeholder="Nhập tên đăng nhập..." />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mật khẩu</label>
+                                <input type="password" name="password" class="form-control" required placeholder="Nhập mật khẩu..." />
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-4">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>ĐĂNG NHẬP
+                            </button>
+                        </form>
+
+                        <div class="p-3 bg-white rounded border">
+                            <p class="mb-2 text-muted fw-bold text-center" style="font-size: 0.9rem;">
+                                <i class="bi bi-info-circle-fill text-info me-1"></i> DANH SÁCH TÀI KHOẢN HỆ THỐNG
+                            </p>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered table-hover text-center mb-0" style="font-size: 0.85rem;">
+                                    <thead class="table-secondary">
+                                        <tr>
+                                            <th>Thành viên (Tài khoản)</th>
+                                            <th>Mật khẩu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="cursor: pointer;" onclick="fillAccount('Trần Ngọc Khánh', '020925')">
+                                            <td class="text-start ps-2"><b>Trần Ngọc Khánh</b> (Trưởng Nhóm)</td>
+                                            <td><code>020925</code></td>
+                                        </tr>
+                                        <tr style="cursor: pointer;" onclick="fillAccount('Trần Bảo Khánh', '020925')">
+                                            <td class="text-start ps-2">Trần Bảo Khánh</td>
+                                            <td><code>020925</code></td>
+                                        </tr>
+                                        <tr style="cursor: pointer;" onclick="fillAccount('Phan Kim Ngân', '220825')">
+                                            <td class="text-start ps-2">Phan Kim Ngân</td>
+                                            <td><code>220825</code></td>
+                                        </tr>
+                                        <tr style="cursor: pointer;" onclick="fillAccount('Teacher', '251282')">
+                                            <td class="text-start ps-2 text-danger"><b>Teacher</b> (Dành cho Thầy/Cô)</td>
+                                            <td><code>251282</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <small class="text-muted d-block text-center mt-2" style="font-size: 0.75rem; font-style: italic;">
+                                * Mẹo: Thầy/cô có thể bấm trực tiếp vào dòng của từng người để tự động điền nhanh!
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillAccount(user, pass) {
+            document.getElementsByName('username')[0].value = user;
+            document.getElementsByName('password')[0].value = pass;
+        }
+    </script>
+</body>
+</html>
